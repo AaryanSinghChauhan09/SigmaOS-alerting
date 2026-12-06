@@ -1,7 +1,7 @@
 //! Command-line options for alerting.
 
 /// Operating mode
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum Mode {
     /// Default mode
     Default,
@@ -20,7 +20,7 @@ pub enum Mode {
 }
 
 /// Command-line options
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct Options {
     /// Operating mode
     pub mode: Mode,

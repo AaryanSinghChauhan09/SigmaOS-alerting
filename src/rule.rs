@@ -1,7 +1,7 @@
 //! Alert rule definitions for alerting.
 
 /// Rule type
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum RuleType {
     /// Threshold rule
     Threshold,
@@ -16,7 +16,7 @@ pub enum RuleType {
 }
 
 /// Rule status
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum RuleStatus {
     /// Enabled rule
     Enabled,
@@ -27,7 +27,7 @@ pub enum RuleStatus {
 }
 
 /// Rule condition
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum RuleCondition {
     /// Greater than
     GreaterThan(f64),
@@ -44,7 +44,7 @@ pub enum RuleCondition {
 }
 
 /// Alert rule
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct AlertRule {
     /// Rule ID
     pub id: String,
@@ -102,49 +102,49 @@ impl AlertRule {
                 .as_secs(),
         }
     }
-    
+
     /// Set description
     pub fn set_description(&mut self, description: String) {
         self.description = description;
         self.update_timestamp();
     }
-    
+
     /// Set condition
     pub fn set_condition(&mut self, condition: RuleCondition) {
         self.condition = Some(condition);
         self.update_timestamp();
     }
-    
+
     /// Clear condition
     pub fn clear_condition(&mut self) {
         self.condition = None;
         self.update_timestamp();
     }
-    
+
     /// Set query
     pub fn set_query(&mut self, query: String) {
         self.query = query;
         self.update_timestamp();
     }
-    
+
     /// Set severity
     pub fn set_severity(&mut self, severity: super::alert::AlertSeverity) {
         self.severity = severity;
         self.update_timestamp();
     }
-    
+
     /// Set for duration
     pub fn set_for_duration(&mut self, duration: u64) {
         self.for_duration = duration;
         self.update_timestamp();
     }
-    
+
     /// Add label
     pub fn add_label(&mut self, key: String, value: String) {
         self.labels.insert(key, value);
         self.update_timestamp();
     }
-    
+
     /// Remove label
     pub fn remove_label(&mut self, key: &str) -> bool {
         if self.labels.remove(key).is_some() {
@@ -153,13 +153,13 @@ impl AlertRule {
         }
         false
     }
-    
+
     /// Add annotation
     pub fn add_annotation(&mut self, key: String, value: String) {
         self.annotations.insert(key, value);
         self.update_timestamp();
     }
-    
+
     /// Remove annotation
     pub fn remove_annotation(&mut self, key: &str) -> bool {
         if self.annotations.remove(key).is_some() {
@@ -168,28 +168,28 @@ impl AlertRule {
         }
         false
     }
-    
+
     /// Enable rule
     pub fn enable(&mut self) {
         self.enabled = true;
         self.status = RuleStatus::Enabled;
         self.update_timestamp();
     }
-    
+
     /// Disable rule
     pub fn disable(&mut self) {
         self.enabled = false;
         self.status = RuleStatus::Disabled;
         self.update_timestamp();
     }
-    
+
     /// Set error status
     pub fn set_error(&mut self) {
         self.status = RuleStatus::Error;
         self.enabled = false;
         self.update_timestamp();
     }
-    
+
     /// Update timestamp
     fn update_timestamp(&mut self) {
         self.updated_at = std::time::SystemTime::now()
@@ -197,68 +197,70 @@ impl AlertRule {
             .unwrap()
             .as_secs();
     }
-    
+
     /// Check if rule is enabled
     pub fn is_enabled(&self) -> bool {
         self.enabled && self.status == RuleStatus::Enabled
     }
-    
+
     /// Check if rule is disabled
     pub fn is_disabled(&self) -> bool {
         !self.enabled || self.status == RuleStatus::Disabled
     }
-    
+
     /// Check if rule has error
     pub fn has_error(&self) -> bool {
         self.status == RuleStatus::Error
     }
-    
+
     /// Get rule age in seconds
     pub fn get_age_seconds(&self) -> u64 {
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
-            .as_secs() - self.created_at
+            .as_secs()
+            - self.created_at
     }
-    
+
     /// Get time since update in seconds
     pub fn get_time_since_update(&self) -> u64 {
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
-            .as_secs() - self.updated_at
+            .as_secs()
+            - self.updated_at
     }
-    
+
     /// Get label count
     pub fn get_label_count(&self) -> usize {
         self.labels.len()
     }
-    
+
     /// Get annotation count
     pub fn get_annotation_count(&self) -> usize {
         self.annotations.len()
     }
-    
+
     /// Check if rule has condition
     pub fn has_condition(&self) -> bool {
         self.condition.is_some()
     }
-    
+
     /// Check if rule has query
     pub fn has_query(&self) -> bool {
         !self.query.is_empty()
     }
-    
+
     /// Check if rule has labels
     pub fn has_labels(&self) -> bool {
         !self.labels.is_empty()
     }
-    
+
     /// Check if rule has annotations
     pub fn has_annotations(&self) -> bool {
         !self.annotations.is_empty()
     }
-    
+
     /// Check if rule has for duration
     pub fn has_for_duration(&self) -> bool {
         self.for_duration > 0

@@ -1,7 +1,7 @@
 //! Alert definitions for alerting.
 
 /// Alert status
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum AlertStatus {
     /// Firing alert
     Firing,
@@ -14,7 +14,7 @@ pub enum AlertStatus {
 }
 
 /// Alert severity
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum AlertSeverity {
     /// Critical severity
     Critical,
@@ -29,7 +29,7 @@ pub enum AlertSeverity {
 }
 
 /// Alert source
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum AlertSource {
     /// Prometheus source
     Prometheus,
@@ -42,7 +42,7 @@ pub enum AlertSource {
 }
 
 /// Alert
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct Alert {
     /// Alert ID
     pub id: String,
@@ -103,31 +103,31 @@ impl Alert {
                 .as_secs(),
         }
     }
-    
+
     /// Set description
     pub fn set_description(&mut self, description: String) {
         self.description = description;
         self.update_timestamp();
     }
-    
+
     /// Set source
     pub fn set_source(&mut self, source: AlertSource) {
         self.source = source;
         self.update_timestamp();
     }
-    
+
     /// Set rule ID
     pub fn set_rule_id(&mut self, rule_id: String) {
         self.rule_id = Some(rule_id);
         self.update_timestamp();
     }
-    
+
     /// Add label
     pub fn add_label(&mut self, key: String, value: String) {
         self.labels.insert(key, value);
         self.update_timestamp();
     }
-    
+
     /// Remove label
     pub fn remove_label(&mut self, key: &str) -> bool {
         if self.labels.remove(key).is_some() {
@@ -136,18 +136,18 @@ impl Alert {
         }
         false
     }
-    
+
     /// Get label
     pub fn get_label(&self, key: &str) -> Option<&String> {
         self.labels.get(key)
     }
-    
+
     /// Add annotation
     pub fn add_annotation(&mut self, key: String, value: String) {
         self.annotations.insert(key, value);
         self.update_timestamp();
     }
-    
+
     /// Remove annotation
     pub fn remove_annotation(&mut self, key: &str) -> bool {
         if self.annotations.remove(key).is_some() {
@@ -156,29 +156,31 @@ impl Alert {
         }
         false
     }
-    
+
     /// Set ends at
     pub fn set_ends_at(&mut self, ends_at: u64) {
         self.ends_at = Some(ends_at);
         self.update_timestamp();
     }
-    
+
     /// Set silenced until
     pub fn set_silenced_until(&mut self, silenced_until: u64) {
         self.silenced_until = Some(silenced_until);
         self.update_timestamp();
     }
-    
+
     /// Resolve alert
     pub fn resolve(&mut self) {
         self.status = AlertStatus::Resolved;
-        self.ends_at = Some(std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .unwrap()
-            .as_secs());
+        self.ends_at = Some(
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_secs(),
+        );
         self.update_timestamp();
     }
-    
+
     /// Silence alert
     pub fn silence(&mut self, duration_seconds: u64) {
         let now = std::time::SystemTime::now()
@@ -189,7 +191,7 @@ impl Alert {
         self.status = AlertStatus::Silenced;
         self.update_timestamp();
     }
-    
+
     /// Unsilence alert
     pub fn unsilence(&mut self) {
         self.silenced_until = None;
@@ -198,7 +200,7 @@ impl Alert {
         }
         self.update_timestamp();
     }
-    
+
     /// Update timestamp
     fn update_timestamp(&mut self) {
         self.updated_at = std::time::SystemTime::now()
@@ -206,32 +208,32 @@ impl Alert {
             .unwrap()
             .as_secs();
     }
-    
+
     /// Check if alert is firing
     pub fn is_firing(&self) -> bool {
         self.status == AlertStatus::Firing
     }
-    
+
     /// Check if alert is resolved
     pub fn is_resolved(&self) -> bool {
         self.status == AlertStatus::Resolved
     }
-    
+
     /// Check if alert is silenced
     pub fn is_silenced(&self) -> bool {
         self.status == AlertStatus::Silenced
     }
-    
+
     /// Check if alert is pending
     pub fn is_pending(&self) -> bool {
         self.status == AlertStatus::Pending
     }
-    
+
     /// Check if alert is active (firing or pending)
     pub fn is_active(&self) -> bool {
         matches!(self.status, AlertStatus::Firing | AlertStatus::Pending)
     }
-    
+
     /// Check if alert is silenced now
     pub fn is_silenced_now(&self) -> bool {
         if let Some(silenced_until) = self.silenced_until {
@@ -244,7 +246,7 @@ impl Alert {
             false
         }
     }
-    
+
     /// Get alert duration in seconds
     pub fn get_duration_seconds(&self) -> u64 {
         let end = self.ends_at.unwrap_or_else(|| {
@@ -255,48 +257,50 @@ impl Alert {
         });
         end.saturating_sub(self.starts_at)
     }
-    
+
     /// Get alert age in seconds
     pub fn get_age_seconds(&self) -> u64 {
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
-            .as_secs() - self.created_at
+            .as_secs()
+            - self.created_at
     }
-    
+
     /// Get time since update in seconds
     pub fn get_time_since_update(&self) -> u64 {
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
-            .as_secs() - self.updated_at
+            .as_secs()
+            - self.updated_at
     }
-    
+
     /// Get label count
     pub fn get_label_count(&self) -> usize {
         self.labels.len()
     }
-    
+
     /// Get annotation count
     pub fn get_annotation_count(&self) -> usize {
         self.annotations.len()
     }
-    
+
     /// Check if alert has labels
     pub fn has_labels(&self) -> bool {
         !self.labels.is_empty()
     }
-    
+
     /// Check if alert has annotations
     pub fn has_annotations(&self) -> bool {
         !self.annotations.is_empty()
     }
-    
+
     /// Check if alert has rule
     pub fn has_rule(&self) -> bool {
         self.rule_id.is_some()
     }
-    
+
     /// Get severity level (1-5, higher is more severe)
     pub fn get_severity_level(&self) -> u8 {
         match self.severity {
