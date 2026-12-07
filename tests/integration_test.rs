@@ -1,4 +1,4 @@
-use sigmaos_component::{AlertManager, AlertSeverity, ChannelType, MonitorType, RuleType};
+use sigmaos_alerting::{AlertManager, AlertSeverity, ChannelType, MonitorType, RuleType};
 
 #[test]
 fn test_manager_lifecycle() {

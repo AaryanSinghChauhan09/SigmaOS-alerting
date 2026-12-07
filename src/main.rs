@@ -27,11 +27,11 @@
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use sigmaos_component::alert::AlertSeverity;
-use sigmaos_component::channel::ChannelType;
-use sigmaos_component::incident::IncidentSeverity;
-use sigmaos_component::manager::AlertManager;
-use sigmaos_component::rule::RuleType;
+use sigmaos_alerting::alert::AlertSeverity;
+use sigmaos_alerting::channel::ChannelType;
+use sigmaos_alerting::incident::IncidentSeverity;
+use sigmaos_alerting::manager::AlertManager;
+use sigmaos_alerting::rule::RuleType;
 
 fn fail(msg: impl std::fmt::Display) -> ExitCode {
     eprintln!("sigmaos-alerting: {msg}");
