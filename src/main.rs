@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-alerting — alerting manager CLI.
 //!
 //! Commands:

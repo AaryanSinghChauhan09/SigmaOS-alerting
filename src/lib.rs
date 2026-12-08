@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-alerting — comprehensive monitoring and alerting component.
 //!
 //! Provides alert rule management, notification channels, incident tracking,
