@@ -39,9 +39,7 @@ fn fail(msg: impl std::fmt::Display) -> ExitCode {
     ExitCode::FAILURE
 }
 
-fn usage() -> ! {
-    eprintln!(
-        "usage: sigmaos-alerting [--file PATH] <command>\n\
+const USAGE: &str = "usage: sigmaos-alerting [--file PATH] <command>\n\
          \n\
          commands:\n\
          \x20 alert add <title> <severity>\n\
@@ -55,9 +53,16 @@ fn usage() -> ! {
          \x20 incident add <title> <severity>\n\
          \x20 incident list\n\
          \x20 incident resolve <id>\n\
-         \x20 stats"
-    );
+         \x20 stats";
+
+fn usage() -> ! {
+    eprintln!("{USAGE}");
     std::process::exit(2);
+}
+
+fn help() -> ! {
+    println!("{USAGE}");
+    std::process::exit(0);
 }
 
 fn state_path(args: &[String]) -> Result<(PathBuf, Vec<String>), ExitCode> {
@@ -136,7 +141,7 @@ fn channel_type(s: &str) -> Option<ChannelType> {
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.iter().any(|a| a == "--help" || a == "-h") {
-        usage();
+        help();
     }
     let (path, rest) = match state_path(&args) {
         Ok(v) => v,
