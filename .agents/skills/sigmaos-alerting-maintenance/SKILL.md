@@ -1,6 +1,6 @@
 ---
 name: sigmaos-alerting-maintenance
-description: Maintain SigmaOS-alerting (system): Comprehensive monitoring and alerting with rules, channels, incidents, escalation, and monitors
+description: "Maintain SigmaOS-alerting (system): Comprehensive monitoring and alerting with rules, channels, incidents, escalation, and monitors"
 ---
 
 # SigmaOS-alerting Maintenance & Parity Skill
