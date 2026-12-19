@@ -1,50 +1,32 @@
-# SigmaOS-SigmaOS-alerting Component Wiki
+# SigmaOS-alerting Component Wiki
 
-## Overview
-SigmaOS-SigmaOS-alerting provides Comprehensive monitoring and alerting with rules, channels, incidents, escalation, and monitors for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
+Comprehensive monitoring and alerting with rules, channels, incidents, escalation, and monitors
 
-## Principles
-- Single Responsibility
-- SigmaOS-alerting Abstraction
-- Fail-Fast on SigmaOS-alerting Initialization Errors
-- Deterministic SigmaOS-alerting Setup
-- Clear Abstraction Over SigmaOS-alerting APIs
-- Composition over Inheritance for SigmaOS-alerting extensions
+## Component contract
 
-## Architecture
-SigmaOS-SigmaOS-alerting follows a SigmaOS-alerting pattern:
-- **SigmaOS-alerting Core**: Provides SigmaOS-alerting support, SigmaOS-alerting management, and SigmaOS-alerting tracking
-- **Management**: Supports SigmaOS-alerting management, SigmaOS-alerting configuration, and SigmaOS-alerting lifecycle
-- **Tracking**: Supports SigmaOS-alerting status, SigmaOS-alerting tracking, and SigmaOS-alerting lifecycle
-- **Error Handling**: Fail-fast on invalid SigmaOS-alerting configurations or unsupported SigmaOS-alerting types
+- **Provides:** alerting, monitoring, incident-management
+- **Maturity:** Implemented
+- **Language:** rust
 
-## API
-The component provides the following public APIs:
--  - Manage a SigmaOS-alerting by given configuration
--  - Register a SigmaOS-alerting by given name
--  - Get SigmaOS-alerting status and SigmaOS-alerting availability
--  - Track SigmaOS-alerting management and SigmaOS-alerting tracking
-- Error types for SigmaOS-alerting failure scenarios or unsupported SigmaOS-alerting types
+## Engineering principles
 
-## Test Structure (Arrange-Act-ASSERT)
-All tests follow the AAA pattern:
-1. **Arrange**: Set up test environment with specific SigmaOS-alerting configuration
-2. **Act**: Execute the code under test (SigmaOS-alerting init, SigmaOS-alerting management)
-3. **Assert**: Verify the expected SigmaOS-alerting results
+SigmaOS components follow fleet-wide rules: single responsibility,
+fail-fast errors, secure defaults, SOLID/GRASP, DRY/KISS/YAGNI,
+AAA + FIRST testing, SigmaOS identity only, GPL-3.0-or-later, and
+`#![forbid(unsafe_code)]` outside kernel/driver modules.
 
-Example:
+## Development & verification
 
+- Run the build/test/lint gates documented in `AGENTS.md` and `README.md`
+  before committing (e.g. `cargo build`, `cargo test`,
+  `cargo clippy -- -D warnings`, `cargo fmt --check` for Rust crates).
+- Agents must read `.agents/skills/sigmaos-alerting-maintenance/SKILL.md` before changing code, tests, manifests, or docs.
 
-## Development
-- Follows Rust best practices with 
-- SigmaOS-alerting initialization is best-effort; gracefully degrades on unsupported configurations
-- Comprehensive error types for all SigmaOS-alerting failure scenarios
-- Unit tests provided for SigmaOS-alerting management and configuration
-- Integration tests for full SigmaOS-alerting system with actual SigmaOS-alerting integration
+## See Also
 
-## TODO
-- Add support for additional SigmaOS-alerting types
-- Expand SigmaOS-alerting capabilities (SigmaOS-alerting features, SigmaOS-alerting configurations, SigmaOS-alerting tracking)
-- Add lifecycle features (SigmaOS-alerting tracking, SigmaOS-alerting lifecycle, SigmaOS-alerting propagation)
-- Create integration tests with actual SigmaOS-alerting systems and SigmaOS-alerting integration
-- Implement SigmaOS-alerting persistence and SigmaOS-alerting state management
+- [Home](Home.md)
+- [SigmaOS connector](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet registry and hub
+
+---
+
+*This page summarizes registry metadata; implementation status is established from the component repository's source, CI, and release evidence.*
