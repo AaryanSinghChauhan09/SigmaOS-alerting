@@ -1,6 +1,6 @@
 # SigmaOS-alerting
 
-GitHub description is a placeholder; component scope remains unclassified.
+Comprehensive monitoring and alerting with rules, channels, incidents, escalation, and monitors.
 
 - **Category:** Debugging
 - **Engine:** observability
