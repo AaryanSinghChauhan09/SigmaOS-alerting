@@ -4,7 +4,7 @@ Comprehensive monitoring and alerting with rules, channels, incidents, escalatio
 
 ## Component contract
 
-- **Provides:** alerting, monitoring, incident-management
+- **Provides:** `alerting`, `monitoring`, `incident-management`
 - **Maturity:** Implemented
 - **Language:** rust
 
