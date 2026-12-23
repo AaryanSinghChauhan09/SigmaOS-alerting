@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "Comprehensive monitoring and alerting with rules, channels, incidents, escalation, and monitors"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
